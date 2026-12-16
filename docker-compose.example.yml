@@ -1,0 +1,23 @@
+services:
+  dashboard:
+    image: "${NEXO_DASHBOARD_IMAGE:-ghcr.io/nexo-tunnel/dashboard:latest}"
+    restart: unless-stopped
+    ports:
+      - "8080:3000"
+    depends_on:
+      - api
+
+  api:
+    image: "${NEXO_API_IMAGE:-ghcr.io/nexo-tunnel/api:latest}"
+    restart: unless-stopped
+    environment:
+      NEXO_EDGE_CONTROL_URL: "${NEXO_EDGE_CONTROL_URL:?define NEXO_EDGE_CONTROL_URL in .env}"
+      NEXO_EDGE_CONTROL_SECRET: "${NEXO_EDGE_CONTROL_SECRET:?define NEXO_EDGE_CONTROL_SECRET in .env}"
+      NEXO_RANDOM_PORT_RANGE: "${NEXO_RANDOM_PORT_RANGE:-20000-20050}"
+      NEXO_ALLOWED_TCP_PORTS: "${NEXO_ALLOWED_TCP_PORTS:-1883,8883,2101,2222,25565,32400,20000-20050}"
+      NEXO_ALLOWED_UDP_PORTS: "${NEXO_ALLOWED_UDP_PORTS:-19132,20000-20050}"
+    volumes:
+      - nexo-data:/var/lib/nexo
+
+volumes:
+  nexo-data:

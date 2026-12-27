@@ -60,10 +60,11 @@ export async function copyText(text: string): Promise<boolean> {
   }
 }
 
-export function agentCommand(token: string, image: string): string {
+export function agentCommand(token: string, image: string, target: string): string {
   return [
     "docker run -d --name nexo-agent --restart unless-stopped \\",
     `  -e TUNNEL_TOKEN='${token}' \\`,
+    `  -e NEXO_ALLOWED_TARGETS='${target}' \\`,
     "  --network <red-del-servicio> \\",
     `  ${image}`,
   ].join("\n");

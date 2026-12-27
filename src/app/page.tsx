@@ -37,6 +37,7 @@ type TokenDialogState = {
   title: string;
   description: string;
   tunnelName: string;
+  target: string;
   protocol: Protocol;
   hostname: string | null;
   publicPort: number | null;
@@ -166,6 +167,7 @@ export default function DashboardPage() {
         title: "Túnel creado",
         description: "Copiá el token y corré el agente.",
         tunnelName: res.tunnel.name,
+        target: `${res.tunnel.target_host}:${res.tunnel.target_port}`,
         protocol: res.tunnel.protocol,
         hostname: res.tunnel.hostname,
         publicPort: res.tunnel.public_port,
@@ -217,6 +219,7 @@ export default function DashboardPage() {
         title: "Token rotado",
         description: "El token anterior ya no funciona.",
         tunnelName: tunnel.name,
+        target: `${tunnel.target_host}:${tunnel.target_port}`,
         protocol: tunnel.protocol,
         hostname: tunnel.hostname,
         publicPort: tunnel.public_port,

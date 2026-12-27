@@ -19,6 +19,7 @@ type Props = {
   title: string;
   description: string;
   tunnelName: string;
+  target: string;
   protocol: Protocol;
   hostname: string | null;
   publicPort: number | null;
@@ -32,6 +33,7 @@ export function TokenDialog({
   title,
   description,
   tunnelName,
+  target,
   protocol,
   hostname,
   publicPort,
@@ -39,7 +41,7 @@ export function TokenDialog({
   publicHost,
   onClose,
 }: Props) {
-  const command = agentCommand(token, agentImage);
+  const command = agentCommand(token, agentImage, target);
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-xl max-h-[90dvh] overflow-y-auto overflow-x-hidden">
@@ -93,7 +95,9 @@ export function TokenDialog({
               {command}
             </pre>
             <p className="text-xs text-muted-foreground">
-              Usá la misma red Docker que el servicio.
+              Usá la misma red Docker que el servicio. El agente solo se conecta a{" "}
+              <span className="font-mono">{target}</span>: si cambiás el destino,
+              actualizá <span className="font-mono">NEXO_ALLOWED_TARGETS</span>.
             </p>
           </div>
 
